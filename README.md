@@ -1,50 +1,54 @@
-# Welcome to your Expo app 👋
+# Momir in Real Life
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is an app that lets you play [Momir Basic](https://magic.wizards.com/en/formats/momir-basic) in real life.
+It connects to a thermal printer (specifically a Goojprt PT-210) and prints a random card for a specific mana value.
 
-## Get started
+## Building instructions
 
-1. Install dependencies
+While I do provide a [release](https://github.com/Cyklan/Real-Life-Momir/releases/tag/V1.0.2), you might want to build the app from source (e.g. because you have a different printer).
 
-   ```bash
-   npm install
-   ```
+### Requirements
 
-2. Start the app
+- Android phone
+- Thermal printer
+- expo.dev account
 
-   ```bash
-   npx expo start
-   ```
+### Instructions
 
-In the output, you'll find options to open the app in a
+Download the repo, change your values around and build the app using
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+eas build -p android --profile preview
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+If you don't have eas installed, install it with `npm install -g eas-cli` or run `npx eas-cli build -p android --profile preview`.
 
-## Learn more
+## Questions
 
-To learn more about developing your project with Expo, look at the following resources:
+### Is there an iOS version?
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+No (even though I wish there was). The printer I have isn't compatible with iOS (and I think the library I use to connect to it isn't either lol).
 
-## Join the community
+### Isn't the "Get Permissions" button kinda useless?
 
-Join our community of developers creating universal apps.
+Yes.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### What printer do you use?
+
+Goojprt PT-210
+
+### What printer can I use?
+
+Any printer probably. If you want the app to work out of the box, use one that has a display name that includes either `210` or `MTP`. Recommended paper width is 58mm.
+
+### What is the latest set supported?
+
+Probably the most recent one. Check the release, it'll probably say so.
+
+### It's not working
+
+That's not a question. Also, there is no reconnection logic. If you exit out of the app it will most likely disconnect from the printer and you'll have to hard restart the app.
+
+### Can there be other languages?
+
+Yes. You'll have to go through the trouble to make a new database file for that, though.
