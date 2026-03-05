@@ -1,6 +1,6 @@
-import { Buffer } from "buffer";
-import { useSQLiteContext } from "expo-sqlite";
-import React, { FC, PropsWithChildren, useState } from "react";
+import { Buffer } from "buffer"
+import { useSQLiteContext } from "expo-sqlite"
+import React, { FC, PropsWithChildren, useState } from "react"
 import {
   Alert,
   Button,
@@ -9,11 +9,17 @@ import {
   Text,
   TouchableOpacity,
   View,
-} from "react-native";
+} from "react-native"
 import {
   BLEPrinter,
   IBLEPrinter,
-} from "react-native-thermal-receipt-printer-image-qr";
+} from "react-native-thermal-receipt-printer-image-qr"
+
+const sleep = (ms: number) => {
+  return new Promise<void>((resolve) => {
+    setTimeout(resolve, ms);
+  });
+};
 
 export default function App() {
   const [printer, setPrinter] = useState<IBLEPrinter>();
@@ -71,8 +77,10 @@ export default function App() {
     }
 
     BLEPrinter.printText(`${randomCard.name}\n`);
+    await sleep(50);
     if (randomCard.mana_cost.length !== 0) {
       BLEPrinter.printText(`${randomCard.mana_cost}\n`);
+      await sleep(50);
     }
     BLEPrinter.printImageBase64(
       Buffer.from(randomCard.image).toString("base64"),
@@ -81,10 +89,13 @@ export default function App() {
         imageHeight: 280, // Adjust to your actual image height
       },
     );
+    await sleep(50);
     BLEPrinter.printText(`${randomCard.type_line.replaceAll("—", "-")}\n`);
+    await sleep(50);
     BLEPrinter.printText(
       `${randomCard.oracle_text.replaceAll("—", "-").replaceAll("•", "-")}\n`,
     );
+    await sleep(50);
     BLEPrinter.printText(`${randomCard.power}/${randomCard.toughness}\n\n`);
   };
 

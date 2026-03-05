@@ -42,4 +42,4 @@ app-example
 /ios
 /android
 
-assets/cards.db
+# assets/cards.db
